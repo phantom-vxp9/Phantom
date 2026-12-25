@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,10 +8,37 @@
 </head>
 <body>
 
-<header>
+<header class="main-header">
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
+
   <div class="brand">ETERNAL<span>.</span></div>
   <div class="header-tag">VAYKON KINGDOM</div>
 </header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="side-menu" id="sideMenu">
+  <div class="menu-heading">
+    <h2>ETERNAL</h2>
+    <button onclick="toggleMenu()">✕</button>
+  </div>
+
+  <p class="menu-label">أقسام المملكة</p>
+
+  <a href="index.html">🏰 الرئيسية</a>
+  <a href="empire.html">👑 الرتبة الإمبراطورية</a>
+  <a href="admin.html">⚖️ الرتب الإدارية</a>
+  <a href="guild.html">🛡️ رتب النقابة</a>
+  <a href="kings.html">⭐ ملوك الأسبوع</a>
+  <a href="officials.html">🎗️ المسؤولون</a>
+  <a href="links.html">🔗 روابط الفروع</a>
+
+  <div class="menu-divider"></div>
+
+  <a href="developer.html" class="developer-link">💬 التواصل مع المطور</a>
+
+  <div class="menu-footer">ETERNAL × VAYKON</div>
+</nav>
 
 <main class="directory admin-page">
 <section class="category">
