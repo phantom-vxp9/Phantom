@@ -1552,3 +1552,297 @@ body:has(.links-page) {
     border-color: #d9a7ff;
     box-shadow: 0 0 25px rgba(166, 77, 255, .35);
 }
+/* ===== ETERNAL SIDE MENU ===== */
+
+.main-header {
+    position: relative;
+}
+
+.menu-toggle {
+    position: fixed !important;
+    top: 110px !important;
+    right: 18px !important;
+    left: auto !important;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    background: rgba(25,12,40,.95);
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 99999 !important;
+    transition: .3s;
+    backdrop-filter: blur(10px);
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(300px, 85vw);
+    height: 100dvh;
+    padding: 25px 18px;
+    background: linear-gradient(160deg, #211033, #090610);
+    border-left: 1px solid rgba(190,120,255,.4);
+    box-shadow: -10px 0 40px rgba(0,0,0,.5);
+    z-index: 1002;
+    transform: translateX(110%);
+    transition: transform .35s ease;
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.menu-heading h2 {
+    color: #d9a7ff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #a64dff;
+}
+
+.menu-heading button {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 18px;
+}
+
+.menu-label {
+    color: #bd8bff;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.side-menu > a {
+    display: block;
+    padding: 14px;
+    margin: 9px 0;
+    color: #f3e8ff;
+    text-decoration: none;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(190,120,255,.15);
+    border-radius: 12px;
+    transition: .25s;
+}
+
+.side-menu > a:hover {
+    background: rgba(145,65,220,.2);
+    border-color: #bd8bff;
+    transform: translateX(-5px);
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(190,120,255,.3);
+    margin: 22px 0;
+}
+
+.side-menu > .developer-link {
+    background: linear-gradient(110deg, #8b35ff, #d12b9b);
+    border: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(160,60,255,.2);
+}
+
+.menu-footer {
+    text-align: center;
+    color: #9975b8;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+/* ===== PHANTOM DEVELOPER - ARTISTIC NIGHT ===== */
+
+body:has(.developer-page) {
+    background:
+        radial-gradient(ellipse at 50% 0%, #263e70 0%, transparent 55%),
+        linear-gradient(145deg, #101d38, #080f20 70%, #050914);
+    color: #eee8d8;
+    min-height: 100vh;
+}
+
+.developer-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.developer-page::before {
+    content: "✦  ·  ✧  ·  ✦";
+    position: absolute;
+    top: 12%;
+    left: 10%;
+    color: #d8c58c;
+    opacity: .45;
+    font-size: 25px;
+    letter-spacing: 15px;
+}
+
+.developer-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 42px 25px;
+    text-align: center;
+    border-radius: 22px;
+    background:
+        linear-gradient(145deg,
+        rgba(35,55,91,.95),
+        rgba(10,20,41,.97));
+    border: 1px solid rgba(211,190,137,.4);
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4),
+        0 0 35px rgba(76,117,190,.15);
+    overflow: hidden;
+}
+
+.developer-card::before {
+    content: "✧";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #e4cc91;
+    font-size: 25px;
+}
+
+.developer-icon {
+    font-size: 55px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 15px rgba(218,190,125,.4));
+}
+
+.developer-label {
+    color: #c9b783;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.developer-card h1 {
+    color: #e8d7ad;
+    font-size: 27px;
+    margin: 18px 0;
+    text-shadow: 0 0 15px rgba(220,190,130,.2);
+}
+
+.developer-description {
+    color: #c0cbe0;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.developer-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 13px;
+    text-decoration: none;
+    color: #f5e9c9;
+    font-weight: bold;
+    background: linear-gradient(110deg, #304f83, #1c3158);
+    border: 1px solid #bda875;
+    box-shadow: 0 0 22px rgba(65,110,180,.2);
+    transition: .3s;
+}
+
+.developer-button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(110deg, #42669d, #263d69);
+    box-shadow: 0 0 28px rgba(110,155,220,.35);
+}
+
+.developer-signature {
+    margin-top: 32px;
+    color: #b9a878;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+body:has(.developer-page) footer {
+    color: #b9c7df;
+}
+
+body:has(.developer-page) footer a {
+    color: #dfca94;
+}
+/* STARry NIGHT ARTWORK */
+
+.starry-card {
+    background:
+        linear-gradient(rgba(9, 20, 48, .76), rgba(9, 20, 48, .88)),
+        url("starry-night.jpg") center / cover no-repeat !important;
+
+    border: 1px solid rgba(224, 196, 125, .65);
+    box-shadow: 0 0 35px rgba(54, 104, 190, .3);
+    position: relative;
+    overflow: hidden;
+}
+/* PHANTOM - STARLIGHT TYPOGRAPHY */
+
+.phantom-name {
+    font-family: 'Cinzel', serif !important;
+    font-size: clamp(30px, 9vw, 48px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: nowrap;
+    text-align: center;
+
+    color: #071d49;
+    -webkit-text-stroke: 1px #173f78;
+
+    text-shadow:
+        0 3px 4px #000,
+        0 0 12px rgba(35,110,210,.5);
+
+    animation: phantomGrow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes phantomGrow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 3px 4px #000, 0 0 12px #174d91;
+    }
+
+    to {
+        transform: scale(1.04);
+        text-shadow:
+            0 3px 5px #000,
+            0 0 18px #398fff,
+            0 0 28px rgba(57,143,255,.7);
+    }
+}
