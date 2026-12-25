@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النقابات التابعة | ETERNAL</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="main-header">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <div class="brand">ETERNAL<span>.</span></div>
+  <div class="header-tag">VAYKON KINGDOM</div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="side-menu" id="sideMenu">
+  <div class="menu-heading">
+    <h2>ETERNAL</h2>
+    <button onclick="toggleMenu()">✕</button>
+  </div>
+  <p class="menu-label">أقسام المملكة</p>
+  <a href="index.html">🏰 الرئيسية</a>
+  <a href="empire.html">👑 الرتبة الإمبراطورية</a>
+  <a href="admin.html">⚖️ الرتب الإدارية</a>
+  <a href="guild.html">🛡️ رتب النقابة</a>
+  <a href="guilds.html">🏛️ النقابات التابعة</a>
+  <a href="kings.html">⭐ ملوك الأسبوع</a>
+  <a href="officials.html">🎗️ المسؤولون</a>
+  <a href="links.html">🔗 روابط الفروع</a>
+  <div class="menu-divider"></div>
+  <a href="developer.html" class="developer-link">💬 التواصل مع المطور</a>
+  <div class="menu-footer">ETERNAL × VAYKON</div>
+</nav>
+
+<main class="directory affiliated-page">
+  <section class="category">
+
+    <p class="section-desc">كيانات متحالفة تحت راية ETERNAL.</p>
+
+    <div class="affiliated-grid">
+
+      <button class="affiliated-card nova-card" onclick="openGuildDetails('nova')">
+        <span class="affiliated-symbol">✦</span>
+        <span class="affiliated-name">『ＮＯＶＡ』</span>
+        <span class="affiliated-label">ETERNAL ALLIANCE</span>
+        <span class="affiliated-arrow">استكشف النقابة ↗</span>
+      </button>
+
+      <button class="affiliated-card gava-card" onclick="openGuildDetails('gava')">
+        <span class="affiliated-symbol">♛</span>
+        <span class="affiliated-name">『ＧＡＶＡ』</span>
+        <span class="affiliated-label">ETERNAL ALLIANCE</span>
+        <span class="affiliated-arrow">استكشف النقابة ↗</span>
+      </button>
+
+    </div>
+  </section>
+</main>
+
+<div class="guild-modal" id="guildModal" onclick="closeGuildDetails(event)">
+  <div class="guild-modal-box">
+    <button class="guild-modal-close" onclick="closeGuildDetails()">✕</button>
+    <div class="guild-modal-symbol" id="guildModalSymbol">✦</div>
+    <h2 id="guildModalName"></h2>
+    <p id="guildModalDescription"></p>
+    <a id="guildJoinLink" class="guild-join-link" href="#">
+      🔗 الحصول على الرابط ↗
+    </a>
+    <div class="guild-modal-footer">✦ ETERNAL ALLIANCE ✦</div>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html">⬅ العودة إلى الصفحة الرئيسية</a>
+  <p>ETERNAL × VAYKON</p>
+  <small>DESIGNED BY PHANTOM © 2026</small>
+</footer>
+<script src="./script.js?v=2"></script>
+<script>
+function openGuildDetails(id) {
+  const data = {
+    nova: {
+      name: "『ＮＯＶＡ』",
+      symbol: "✦",
+      description: "حلفاء المجد، يجمعهم الطموح وتصنعهم القوة.",
+      link: "https://chat.whatsapp.com/C6yq8EYzzj9Ex7FwLFtFIm?s=cl&p=a&iam=2"
+    },
+    gava: {
+      name: "『ＧＡＶＡ』",
+      symbol: "♛",
+      description: "كيان يجمع العزيمة والولاء تحت راية واحدة.",
+      link: "https://chat.whatsapp.com/JFZSuRFKwcEC7d2tuS0rFP?s=cl&p=a&iam=2"
+    }
+  };
+
+  const guild = data[id];
+  document.getElementById("guildModalSymbol").textContent = guild.symbol;
+  document.getElementById("guildModalName").textContent = guild.name;
+  document.getElementById("guildModalDescription").textContent = guild.description;
+  document.getElementById("guildJoinLink").href = guild.link;
+  document.getElementById("guildModal").classList.add("active");
+}
+
+function closeGuildDetails(event) {
+  const modal = document.getElementById("guildModal");
+  if (!event || event.target === modal || event.target.classList.contains("guild-modal-close")) {
+    modal.classList.remove("active");
+  }
+}
+</script>
+</body>
+</html>
+
