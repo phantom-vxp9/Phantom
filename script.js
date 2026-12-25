@@ -217,3 +217,14 @@ function closeRank() {
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeRank();
 });
+// ETERNAL SIDE MENU SYSTEM
+
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+    const overlay = document.getElementById("menuOverlay");
+
+    if (!menu || !overlay) return;
+
+    menu.classList.toggle("active");
+    overlay.classList.toggle("active");
+}
