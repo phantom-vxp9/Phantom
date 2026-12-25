@@ -6,7 +6,7 @@ document.body.prepend(effects);
 
 const colors = ["#ff4568", "#ff963d", "#ad70ff", "#ff80b5"];
 
-for (let i = 0; i < 55; i++) {
+for (let i = 0; i < 18; i++) {
   const particle = document.createElement("span");
   particle.className = "eternal-particle";
 
@@ -31,13 +31,14 @@ for (let i = 0; i < 55; i++) {
 // نجوم زخرفية
 const symbols = ["✦", "✧", "✶", "❀", "✺"];
 
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 6; i++) {
   const star = document.createElement("span");
 
   star.className = "eternal-star";
   star.textContent = symbols[i % symbols.length];
 
-  star.style.left = Math.random() * 100 + "%";
+  star.style.left = Math.random() * 
+    100 + "%";
   star.style.top = Math.random() * 100 + "%";
   star.style.animationDelay = Math.random() * 5 + "s";
 
@@ -107,7 +108,8 @@ const sections = [
   { name: "النقابة", icon: "🛡️", url: "guild.html" },
   { name: "الملوك", icon: "⭐", url: "kings.html" },
   { name: "المسؤولون", icon: "🎗️", url: "officials.html" },
-  { name: "الفروع", icon: "🔗", url: "links.html" }
+  { name: "الفروع", icon: "🔗", url: "links.html" },
+  { name: "النقابات التابعة", icon: "🏛️", url: "guilds.html" }
 ];
 
 const quickNav = document.createElement("nav");
@@ -169,30 +171,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 });
 // ETERNAL GLOBAL RANK POPUP SYSTEM
 
-function createRankPopup() {
-    if (document.getElementById("rankPopup")) return;
-
-    const popup = document.createElement("div");
-    popup.id = "rankPopup";
-    popup.className = "rank-popup";
-
-    popup.innerHTML = `
-        <div class="rank-popup-box">
-            <button class="rank-close" onclick="closeRank()">✕</button>
-            <div id="popupIcon" class="popup-icon"></div>
-            <h2 id="popupName"></h2>
-            <h3 id="popupOwner"></h3>
-            <p id="popupDescription"></p>
-            <div class="popup-decoration">✦ ETERNAL ✦</div>
-        </div>
-    `;
-
-    popup.addEventListener("click", function(event) {
-        if (event.target === popup) closeRank();
-    });
-
-    document.body.appendChild(popup);
-}
+ج
 
 function showRank(card) {
     createRankPopup();
@@ -228,3 +207,175 @@ function toggleMenu() {
     menu.classList.toggle("active");
     overlay.classList.toggle("active");
 }
+
+// =====================================
+// ETERNAL — AFFILIATED GUILDS SYSTEM
+// =====================================
+
+const affiliatedGuilds = {
+    nova: {
+        name: "『ＮＯＶＡ』",
+        symbol: "✦",
+        description: "حلفاء المجد، يجمعهم الطموح وتصنعهم القوة.",
+        link: "https://chat.whatsapp.com/C6yq8EYzzj9Ex7FwLFtFIm?s=cl&p=a&iam=2"
+    },
+
+    gava: {
+        name: "『ＧＡＶＡ』",
+        symbol: "♛",
+        description: "كيان يجمع العزيمة والولاء تحت راية واحدة.",
+        link: "https://chat.whatsapp.com/JFZSuRFKwcEC7d2tuS0rFP?s=cl&p=a&iam=2"
+    }
+};
+
+function openGuildDetails(guildId) {
+    const guild = affiliatedGuilds[guildId];
+    const modal = document.getElementById("guildModal");
+
+    if (!guild || !modal) return;
+
+    document.getElementById("guildModalName").textContent = guild.name;
+    document.getElementById("guildModalSymbol").textContent = guild.symbol;
+    document.getElementById("guildModalDescription").textContent = guild.description;
+    document.getElementById("guildJoinLink").href = guild.link;
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeGuildDetails(event) {
+    const modal = document.getElementById("guildModal");
+
+    if (!modal) return;
+
+    if (
+        !event ||
+        event.target === modal ||
+        event.target.closest(".guild-modal-close")
+    ) {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+}
+// ===== ETERNAL GUILDS DETAILS =====
+
+const guildData = {
+  nova: {
+    name: "『ＮＯＶＡ』",
+    symbol: "✦",
+    description: "حلفاء المجد، يجمعهم الطموح وتصنعهم القوة.",
+    link: "https://chat.whatsapp.com/C6yq8EYzzj9Ex7FwLFtFIm?s=cl&p=a&iam=2"
+  },
+
+  gava: {
+    name: "『ＧＡＶＡ』",
+    symbol: "♛",
+    description: "كيان يجمع العزيمة والولاء تحت راية واحدة.",
+    link: "https://chat.whatsapp.com/JFZSuRFKwcEC7d2tuS0rFP?s=cl&p=a&iam=2"
+  }
+};
+
+function openGuildDetails(id) {
+  const guild = guildData[id];
+  if (!guild) return;
+
+  document.getElementById("guildModalSymbol").textContent = guild.symbol;
+  document.getElementById("guildModalName").textContent = guild.name;
+  document.getElementById("guildModalDescription").textContent = guild.description;
+
+  const joinLink = document.getElementById("guildJoinLink");
+  joinLink.href = guild.link;
+
+  document.getElementById("guildModal").classList.add("active");
+}
+
+function closeGuildDetails(event) {
+  const modal = document.getElementById("guildModal");
+
+  if (!event || event.target === modal ||
+      event.target.classList.contains("guild-modal-close")) {
+    modal.classList.remove("active");
+  }
+}
+
+// ETERNAL GUILDS FIX
+window.addEventListener("load", function () {
+  const modal = document.getElementById("guildModal");
+
+  if (!modal) return;
+
+  window.openGuildDetails = function (id) {
+    const data = {
+      nova: {
+        name: "『ＮＯＶＡ』",
+        symbol: "✦",
+        description: "حلفاء المجد، يجمعهم الطموح وتصنعهم القوة.",
+        link: "https://chat.whatsapp.com/C6yq8EYzzj9Ex7FwLFtFIm?s=cl&p=a&iam=2"
+      },
+      gava: {
+        name: "『ＧＡＶＡ』",
+        symbol: "♛",
+        description: "كيان يجمع العزيمة والولاء تحت راية واحدة.",
+        link: "https://chat.whatsapp.com/JFZSuRFKwcEC7d2tuS0rFP?s=cl&p=a&iam=2"
+      }
+    };
+
+    const guild = data[id];
+    if (!guild) return;
+
+    document.getElementById("guildModalSymbol").textContent = guild.symbol;
+    document.getElementById("guildModalName").textContent = guild.name;
+    document.getElementById("guildModalDescription").textContent = guild.description;
+    document.getElementById("guildJoinLink").href = guild.link;
+
+    modal.classList.add("active");
+  };
+
+  window.closeGuildDetails = function (event) {
+    if (!event || event.target === modal ||
+        event.target.classList.contains("guild-modal-close")) {
+      modal.classList.remove("active");
+    }
+  };
+});
+// ===== GLOBAL GUILDS MENU LINK =====
+
+document.addEventListener("DOMContentLoaded", function () {
+  const menu = document.getElementById("sideMenu");
+
+  if (!menu || menu.querySelector('a[href="guilds.html"]')) return;
+
+  const link = document.createElement("a");
+  link.href = "guilds.html";
+  link.textContent = "🏛️ النقابات التابعة";
+
+  const developerLink = menu.querySelector(".developer-link");
+
+  if (developerLink) {
+    menu.insertBefore(link, developerLink);
+  } else {
+    menu.appendChild(link);
+  }
+});
+// ===== ETERNAL ACTIVE PAGE INDICATOR =====
+
+document.addEventListener("DOMContentLoaded", function () {
+  const currentPage = location.pathname.split("/").pop() || "index.html";
+
+  const selectors = [
+    "#sideMenu a",
+    ".eternal-quick-nav a"
+  ];
+
+  selectors.forEach(selector => {
+    document.querySelectorAll(selector).forEach(link => {
+      const page = link.getAttribute("href");
+
+      if (page === currentPage) {
+        link.classList.add("current-page");
+      } else {
+        link.classList.remove("current-page");
+      }
+    });
+  });
+});
